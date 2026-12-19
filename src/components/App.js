@@ -27,26 +27,24 @@ function UseCallbackComp(){
 
     ]);
 
-    const [input, setInput] = useState("");
-    const addSkill = useCallback(()=>{
+   const addSkill = useCallback(() => {
+  const newSkill = input.trim();
 
-        if(!newSkill) return;
+  
+  if (newSkill === "") {
+    return;
+  }
 
-        if(
-            skills.some(
-                skill=> skill.toLowerCase()=== newSkill.toLowerCase()
-            )
-            
-        
-        ) {
-            return;
-        }
+ 
+  if (skills.some(
+    skill => skill.toLowerCase() === newSkill.toLowerCase()
+  )) {
+    return;
+  }
 
-        setSkills(prev => [...prev, newSkill]);
-        setInput("");
-        
-
-    },[input, skills]);
+  setSkills(prev => [...prev, newSkill]);
+  setInput("");
+}, [input, skills]);
 
     const deleteSkill = useCallback((skillToDelete)=> {
         setSkills(prev=>
