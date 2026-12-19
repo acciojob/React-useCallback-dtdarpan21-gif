@@ -63,7 +63,7 @@ function UseCallbackComp(){
             </h1>
 
             <input 
-            id = "skill- input"
+            id = "skill-input"
             type = "text"
             placeholder ="Enter a skill"
             value ={input}
